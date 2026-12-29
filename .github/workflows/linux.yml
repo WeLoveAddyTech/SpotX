@@ -1,0 +1,54 @@
+name: Linux installer
+
+on:
+  push:
+    paths:
+      - "install.sh"
+      - "uninstall.sh"
+      - "linux/**"
+      - "patches/**"
+      - "README.md"
+  pull_request:
+    paths:
+      - "install.sh"
+      - "uninstall.sh"
+      - "linux/**"
+      - "patches/**"
+      - "README.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-linux-installer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check shell syntax
+        run: |
+          bash -n install.sh uninstall.sh
+
+      - name: Check Python syntax
+        run: |
+          python3 -m py_compile linux/spotx.py
+
+      - name: Exercise a synthetic SPA archive
+        run: |
+          tmp="$(mktemp -d)"
+          mkdir -p "$tmp/spotify/Apps"
+          python3 - "$tmp/spotify/Apps/xpui.spa" <<'PY'
+import sys
+import zipfile
+
+path = sys.argv[1]
+with zipfile.ZipFile(path, "w") as archive:
+    archive.writestr("xpui.js", "const value = adsEnabled ! 0;")
+    archive.writestr("xpui.css", "body { color: red; }")
+    archive.writestr("index.html", "<html></html>")
+PY
+          python3 linux/spotx.py --path "$tmp/spotify/Apps/xpui.spa" --dry-run
+          python3 linux/spotx.py --path "$tmp/spotify/Apps/xpui.spa"
+          test -f "$tmp/spotify/Apps/xpui.spa.spotx-backup"
+          python3 linux/spotx.py --path "$tmp/spotify/Apps/xpui.spa" --restore

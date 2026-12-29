@@ -11,12 +11,13 @@
 
 <h2> 
   <div align="center">
-    <b>Patcher for Spotify Desktop Client on Windows </b>
+    <b>Patcher for Spotify Desktop Client on Windows and Linux </b>
   </div> 
 </h2>
 
 <p align="center"> •
   <a href="#requirements">Requirements</a> •
+  <a href="#linux">Linux</a> •
   <a href="#features">Features</a> •
   <a href="#installation--update">Installation</a> •
   <a href="#uninstall">Uninstall</a> •
@@ -29,6 +30,52 @@
 - **OS:** Windows 7-11
 - **Spotify:** [Official desktop version](https://loadspot.vercel.app/) (Microsoft Store version is not suitable)
 - **PowerShell:** 5.1 and above
+
+<h1 id="linux">Linux</h1>
+
+SpotX for Linux patches the official Spotify Desktop application's `xpui.spa`
+archive. It supports common native, Flatpak, and Snap installation layouts.
+Linux support requires:
+
+- **OS:** Linux
+- **Spotify:** Official Spotify Desktop client
+- **Python:** 3.8 or newer
+
+Install from a terminal:
+
+```bash
+git clone https://github.com/WeLoveAddyTech/SpotX.git
+cd SpotX
+chmod +x install.sh uninstall.sh
+./install.sh
+```
+
+Or download and run the installer directly:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/WeLoveAddyTech/SpotX/refs/heads/main/install.sh | bash
+```
+
+To select a specific installation:
+
+```bash
+./install.sh --path /path/to/spotify/Apps/xpui.spa
+```
+
+Preview matches without changing Spotify:
+
+```bash
+./install.sh --dry-run
+```
+
+Restore the original Spotify archive:
+
+```bash
+./uninstall.sh
+```
+
+The installer creates `xpui.spa.spotx-backup` beside `xpui.spa`. Restart
+Spotify after installation or restoration.
 
 <h1 id="features">Features</h1>
 
