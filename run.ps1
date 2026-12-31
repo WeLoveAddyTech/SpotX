@@ -1482,7 +1482,6 @@ function Invoke-SpotifyDownloadAttempt {
             $curlOutput = & curl.exe `
                 -q `
                 -L `
-                -k `
                 $curlFailOption `
                 --connect-timeout 15 `
                 --ssl-no-revoke `
